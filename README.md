@@ -163,6 +163,7 @@ python -m pytest -q tests
 ## 7. Материалы проекта
 
 - [Презентация команды](slides/telecom_data_pipeline.pptx).
+- [Видео-презентация](media/telecom_demo.mp4).
 - Результаты запусков и проверок: [reports/team/demo_result.json](reports/team/demo_result.json), [reports/team/airflow/airflow_validation.json](reports/team/airflow/airflow_validation.json), [reports/team/test_results.txt](reports/team/test_results.txt) и аналитические выборки.
 
 ## 8. Структура репозитория и ограничения
