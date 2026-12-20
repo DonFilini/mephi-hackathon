@@ -1,0 +1,98 @@
+Из фактического запуска CLI (основные этапы, без строк прогресса Spark)
+
+2026-12-10 23:00:33,217 INFO src.ingestion.sample_data Источники подготовлены: {'seed': 42, 'provided_kpi': 3605, 'synthetic_kpi': 11880, 'synthetic_infrastructure': 500, 'synthetic_events': 1200, 'batch_total_kpi': 15485, 'original_sha256': 'fbcda0dafb37188791ed5c2aebea5dbbf1be3b33c4083b1a2969790140f13b01'}
+2026-12-10 23:00:36,606 INFO src.ingestion.common bronze: набор=network_infrastructure файл=infrastructure/001_reference.csv состояние=загружен строк=500
+2026-12-10 23:00:36,669 INFO src.ingestion.common bronze: набор=network_kpi файл=kpi/001_provided.csv состояние=загружен строк=3605
+2026-12-10 23:00:36,966 INFO src.ingestion.common bronze: набор=network_kpi файл=kpi/002_synthetic_extension.csv состояние=загружен строк=11880
+2026-12-10 23:00:36,998 INFO src.ingestion.common bronze: набор=network_events файл=events/001_events.json состояние=загружен строк=1200
+2026-12-10 23:00:41,092 INFO src.processing.build_silver классификация слоя silver, набор network_infrastructure: {'bronze': 500, 'silver': 500, 'quarantine': 0, 'reasons': {}, 'late_accepted': 0, 'silver_by_source_kind': {'synthetic_reference': 500}}
+2026-12-10 23:00:43,321 INFO src.processing.build_silver классификация слоя silver, набор network_kpi: {'bronze': 15485, 'silver': 15485, 'quarantine': 0, 'reasons': {}, 'late_accepted': 0, 'silver_by_source_kind': {'provided': 3605, 'synthetic_extension': 11880}}
+2026-12-10 23:00:43,920 INFO src.processing.build_silver классификация слоя silver, набор network_events: {'bronze': 1200, 'silver': 1200, 'quarantine': 0, 'reasons': {}, 'late_accepted': 0, 'silver_by_source_kind': {'synthetic_events': 1200}}
+2026-12-10 23:00:44,094 INFO src.processing.build_silver Публикация Silver зафиксирована: 15d004f0-922e-4818-abaf-ee21a4d3c443
+2026-12-10 23:00:44,154 INFO src.quality.checks DQ schema_contract УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:44,159 INFO src.quality.checks DQ required_values УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:44,164 INFO src.quality.checks DQ business_keys УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:44,167 INFO src.quality.checks DQ reference_consistency УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:44,172 INFO src.quality.checks DQ kpi_and_enums_ranges УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:44,172 INFO src.quality.checks DQ kpi_freshness УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:44,172 INFO src.quality.checks DQ events_freshness УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:44,187 INFO src.quality.checks DQ bronze_disposition УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:44,190 INFO src.quality.checks DQ file_ledger УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:44,190 INFO src.quality.checks DQ quarantine_reason УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:44,192 INFO src.quality.checks DQ provided_mapping УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:44,192 INFO src.quality.checks DQ min_kpi_rows УСПЕХ: получено=15485.0 ожидалось >= 10000
+2026-12-10 23:00:44,192 INFO src.quality.checks DQ min_event_rows УСПЕХ: получено=1200.0 ожидалось >= 1000
+2026-12-10 23:00:44,193 INFO src.quality.checks DQ min_infrastructure_rows УСПЕХ: получено=500.0 ожидалось >= 500
+2026-12-10 23:00:44,195 INFO src.quality.checks DQ quarantine_share УСПЕХ: получено=0.0 ожидалось <= 2
+2026-12-10 23:00:44,491 INFO src.marts.build_gold Публикация Gold зафиксирована {'cell_kpi_hourly': {'rows': 15485, 'facts': 15485}, 'regional_kpi_daily': {'rows': 165, 'facts': 15485}, 'incidents_daily': {'rows': 987, 'facts': 1200}}
+2026-12-10 23:00:44,781 INFO src.ingestion.sample_data Источники подготовлены: {'seed': 42, 'provided_kpi': 3605, 'synthetic_kpi': 11880, 'synthetic_infrastructure': 500, 'synthetic_events': 1200, 'batch_total_kpi': 15485, 'original_sha256': 'fbcda0dafb37188791ed5c2aebea5dbbf1be3b33c4083b1a2969790140f13b01', 'incremental_rows': {'network_infrastructure': 4, 'network_kpi': 15, 'network_events': 10}}
+2026-12-10 23:00:44,794 INFO src.ingestion.common bronze: набор=network_infrastructure файл=infrastructure/001_reference.csv состояние=пропущен_повтор строк=500
+2026-12-10 23:00:44,797 INFO src.ingestion.common bronze: набор=network_infrastructure файл=infrastructure/002_infrastructure_increment.csv состояние=загружен строк=4
+2026-12-10 23:00:44,836 INFO src.ingestion.common bronze: набор=network_kpi файл=kpi/001_provided.csv состояние=пропущен_повтор строк=3605
+2026-12-10 23:00:45,023 INFO src.ingestion.common bronze: набор=network_kpi файл=kpi/002_synthetic_extension.csv состояние=пропущен_повтор строк=11880
+2026-12-10 23:00:45,031 INFO src.ingestion.common bronze: набор=network_kpi файл=kpi/003_kpi_increment.csv состояние=загружен строк=15
+2026-12-10 23:00:45,049 INFO src.ingestion.common bronze: набор=network_events файл=events/001_events.json состояние=пропущен_повтор строк=1200
+2026-12-10 23:00:45,052 INFO src.ingestion.common bronze: набор=network_events файл=events/002_events_increment.jsonl состояние=загружен строк=10
+2026-12-10 23:00:45,373 INFO src.processing.build_silver классификация слоя silver, набор network_infrastructure: {'bronze': 504, 'silver': 501, 'quarantine': 3, 'reasons': {'DUPLICATE_KEY': 1, 'INVALID_TECHNOLOGY': 1, 'MISSING_CITY': 1}, 'late_accepted': 0, 'silver_by_source_kind': {'synthetic_reference': 501}}
+2026-12-10 23:00:46,547 INFO src.processing.build_silver классификация слоя silver, набор network_kpi: {'bronze': 15500, 'silver': 15488, 'quarantine': 12, 'reasons': {'DUPLICATE_KEY': 1, 'INVALID_THROUGHPUT': 1, 'INVALID_TIMESTAMP': 2, 'MISSING_CELL_ID': 1, 'MISSING_LATENCY': 1, 'MISSING_PACKET_LOSS': 1, 'MISSING_PRB_UTILIZATION': 1, 'MISSING_THROUGHPUT': 1, 'MISSING_TRAFFIC_VOLUME': 2, 'PARSE_OR_SCHEMA_ERROR': 1, 'RANGE_LATENCY': 1, 'RANGE_PACKET_LOSS': 1, 'RANGE_PRB_UTILIZATION': 1, 'REGION_MISMATCH': 1, 'TECHNOLOGY_MISMATCH': 1, 'UNKNOWN_CELL_ID': 2}, 'late_accepted': 2, 'silver_by_source_kind': {'provided': 3605, 'synthetic_extension': 11880, 'synthetic_increment': 3}}
+2026-12-10 23:00:46,972 INFO src.processing.build_silver классификация слоя silver, набор network_events: {'bronze': 1210, 'silver': 1204, 'quarantine': 6, 'reasons': {'DUPLICATE_KEY': 1, 'INVALID_EVENT_TIMESTAMP': 3, 'INVALID_RESOLUTION_STATUS': 2, 'INVALID_SEVERITY': 3, 'MISSING_CELL_ID': 2, 'MISSING_EVENT_ID': 2, 'MISSING_EVENT_TYPE': 2, 'PARSE_OR_SCHEMA_ERROR': 2, 'UNKNOWN_CELL_ID': 1}, 'late_accepted': 2, 'silver_by_source_kind': {'synthetic_events': 1200, 'synthetic_increment': 4}}
+2026-12-10 23:00:47,078 INFO src.processing.build_silver Публикация Silver зафиксирована: 93ed08e6-43ef-490f-9cf4-d95754d34e50
+2026-12-10 23:00:47,094 INFO src.quality.checks DQ schema_contract УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:47,100 INFO src.quality.checks DQ required_values УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:47,105 INFO src.quality.checks DQ business_keys УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:47,108 INFO src.quality.checks DQ reference_consistency УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:47,112 INFO src.quality.checks DQ kpi_and_enums_ranges УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:47,113 INFO src.quality.checks DQ kpi_freshness УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:47,113 INFO src.quality.checks DQ events_freshness УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:47,128 INFO src.quality.checks DQ bronze_disposition УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:47,131 INFO src.quality.checks DQ file_ledger УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:47,131 INFO src.quality.checks DQ quarantine_reason УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:47,132 INFO src.quality.checks DQ provided_mapping УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:47,133 INFO src.quality.checks DQ min_kpi_rows УСПЕХ: получено=15488.0 ожидалось >= 10000
+2026-12-10 23:00:47,133 INFO src.quality.checks DQ min_event_rows УСПЕХ: получено=1204.0 ожидалось >= 1000
+2026-12-10 23:00:47,133 INFO src.quality.checks DQ min_infrastructure_rows УСПЕХ: получено=501.0 ожидалось >= 500
+2026-12-10 23:00:47,134 INFO src.quality.checks DQ quarantine_share УСПЕХ: получено=0.12199372603694666 ожидалось <= 2
+2026-12-10 23:00:47,417 INFO src.marts.build_gold Публикация Gold зафиксирована {'cell_kpi_hourly': {'rows': 15488, 'facts': 15488}, 'regional_kpi_daily': {'rows': 167, 'facts': 15488}, 'incidents_daily': {'rows': 990, 'facts': 1204}}
+2026-12-10 23:00:47,609 INFO src.ingestion.common bronze: набор=network_infrastructure файл=infrastructure/001_reference.csv состояние=пропущен_повтор строк=500
+2026-12-10 23:00:47,612 INFO src.ingestion.common bronze: набор=network_infrastructure файл=infrastructure/002_infrastructure_increment.csv состояние=пропущен_повтор строк=4
+2026-12-10 23:00:47,653 INFO src.ingestion.common bronze: набор=network_kpi файл=kpi/001_provided.csv состояние=пропущен_повтор строк=3605
+2026-12-10 23:00:47,853 INFO src.ingestion.common bronze: набор=network_kpi файл=kpi/002_synthetic_extension.csv состояние=пропущен_повтор строк=11880
+2026-12-10 23:00:47,861 INFO src.ingestion.common bronze: набор=network_kpi файл=kpi/003_kpi_increment.csv состояние=пропущен_повтор строк=15
+2026-12-10 23:00:47,880 INFO src.ingestion.common bronze: набор=network_events файл=events/001_events.json состояние=пропущен_повтор строк=1200
+2026-12-10 23:00:47,883 INFO src.ingestion.common bronze: набор=network_events файл=events/002_events_increment.jsonl состояние=пропущен_повтор строк=10
+2026-12-10 23:00:48,139 INFO src.processing.build_silver классификация слоя silver, набор network_infrastructure: {'bronze': 504, 'silver': 501, 'quarantine': 3, 'reasons': {'DUPLICATE_KEY': 1, 'INVALID_TECHNOLOGY': 1, 'MISSING_CITY': 1}, 'late_accepted': 0, 'silver_by_source_kind': {'synthetic_reference': 501}}
+2026-12-10 23:00:49,112 INFO src.processing.build_silver классификация слоя silver, набор network_kpi: {'bronze': 15500, 'silver': 15488, 'quarantine': 12, 'reasons': {'DUPLICATE_KEY': 1, 'INVALID_THROUGHPUT': 1, 'INVALID_TIMESTAMP': 2, 'MISSING_CELL_ID': 1, 'MISSING_LATENCY': 1, 'MISSING_PACKET_LOSS': 1, 'MISSING_PRB_UTILIZATION': 1, 'MISSING_THROUGHPUT': 1, 'MISSING_TRAFFIC_VOLUME': 2, 'PARSE_OR_SCHEMA_ERROR': 1, 'RANGE_LATENCY': 1, 'RANGE_PACKET_LOSS': 1, 'RANGE_PRB_UTILIZATION': 1, 'REGION_MISMATCH': 1, 'TECHNOLOGY_MISMATCH': 1, 'UNKNOWN_CELL_ID': 2}, 'late_accepted': 2, 'silver_by_source_kind': {'provided': 3605, 'synthetic_extension': 11880, 'synthetic_increment': 3}}
+2026-12-10 23:00:49,466 INFO src.processing.build_silver классификация слоя silver, набор network_events: {'bronze': 1210, 'silver': 1204, 'quarantine': 6, 'reasons': {'DUPLICATE_KEY': 1, 'INVALID_EVENT_TIMESTAMP': 3, 'INVALID_RESOLUTION_STATUS': 2, 'INVALID_SEVERITY': 3, 'MISSING_CELL_ID': 2, 'MISSING_EVENT_ID': 2, 'MISSING_EVENT_TYPE': 2, 'PARSE_OR_SCHEMA_ERROR': 2, 'UNKNOWN_CELL_ID': 1}, 'late_accepted': 2, 'silver_by_source_kind': {'synthetic_events': 1200, 'synthetic_increment': 4}}
+2026-12-10 23:00:49,583 INFO src.processing.build_silver Публикация Silver зафиксирована: 65fc4f8b-9b54-40db-8472-ae14b2fd2b08
+2026-12-10 23:00:49,609 INFO src.quality.checks DQ schema_contract УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:49,613 INFO src.quality.checks DQ required_values УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:49,620 INFO src.quality.checks DQ business_keys УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:49,622 INFO src.quality.checks DQ reference_consistency УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:49,626 INFO src.quality.checks DQ kpi_and_enums_ranges УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:49,626 INFO src.quality.checks DQ kpi_freshness УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:49,626 INFO src.quality.checks DQ events_freshness УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:49,647 INFO src.quality.checks DQ bronze_disposition УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:49,650 INFO src.quality.checks DQ file_ledger УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:49,651 INFO src.quality.checks DQ quarantine_reason УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:49,653 INFO src.quality.checks DQ provided_mapping УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:49,653 INFO src.quality.checks DQ min_kpi_rows УСПЕХ: получено=15488.0 ожидалось >= 10000
+2026-12-10 23:00:49,654 INFO src.quality.checks DQ min_event_rows УСПЕХ: получено=1204.0 ожидалось >= 1000
+2026-12-10 23:00:49,654 INFO src.quality.checks DQ min_infrastructure_rows УСПЕХ: получено=501.0 ожидалось >= 500
+2026-12-10 23:00:49,655 INFO src.quality.checks DQ quarantine_share УСПЕХ: получено=0.12199372603694666 ожидалось <= 2
+2026-12-10 23:00:49,959 INFO src.marts.build_gold Публикация Gold зафиксирована {'cell_kpi_hourly': {'rows': 15488, 'facts': 15488}, 'regional_kpi_daily': {'rows': 167, 'facts': 15488}, 'incidents_daily': {'rows': 990, 'facts': 1204}}
+2026-12-10 23:00:50,583 INFO src.quality.checks DQ schema_contract УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:50,588 INFO src.quality.checks DQ required_values УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:50,592 INFO src.quality.checks DQ business_keys УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:50,595 INFO src.quality.checks DQ reference_consistency УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:50,600 INFO src.quality.checks DQ kpi_and_enums_ranges УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:50,600 INFO src.quality.checks DQ kpi_freshness ОШИБКА: получено=1.0 ожидалось = 0
+2026-12-10 23:00:50,600 INFO src.quality.checks DQ events_freshness ОШИБКА: получено=1.0 ожидалось = 0
+2026-12-10 23:00:50,614 INFO src.quality.checks DQ bronze_disposition УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:50,616 INFO src.quality.checks DQ file_ledger УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:50,617 INFO src.quality.checks DQ quarantine_reason УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:50,618 INFO src.quality.checks DQ provided_mapping УСПЕХ: получено=0.0 ожидалось = 0
+2026-12-10 23:00:50,618 INFO src.quality.checks DQ min_kpi_rows УСПЕХ: получено=15488.0 ожидалось >= 10000
+2026-12-10 23:00:50,619 INFO src.quality.checks DQ min_event_rows УСПЕХ: получено=1204.0 ожидалось >= 1000
+2026-12-10 23:00:50,619 INFO src.quality.checks DQ min_infrastructure_rows УСПЕХ: получено=501.0 ожидалось >= 500
+2026-12-10 23:00:50,620 INFO src.quality.checks DQ quarantine_share УСПЕХ: получено=0.12199372603694666 ожидалось <= 2
+  "passed": true,

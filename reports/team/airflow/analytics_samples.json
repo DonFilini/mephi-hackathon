@@ -1,0 +1,157 @@
+{
+  "queries": [
+    {
+      "query": 1,
+      "rows": 167,
+      "sample": [
+        {
+          "day_start": "2025-01-31",
+          "region": "Central",
+          "technology": "4G",
+          "measurement_count": 67,
+          "avg_throughput": "76.94",
+          "avg_latency": "91.41",
+          "p95_latency": "141.15",
+          "packet_loss_observed": 67,
+          "packet_loss_unknown": 0,
+          "provided_rows": 0,
+          "synthetic_rows": 67
+        },
+        {
+          "day_start": "2025-01-31",
+          "region": "Central",
+          "technology": "5G",
+          "measurement_count": 34,
+          "avg_throughput": "211.88",
+          "avg_latency": "91.76",
+          "p95_latency": "139.77",
+          "packet_loss_observed": 33,
+          "packet_loss_unknown": 1,
+          "provided_rows": 1,
+          "synthetic_rows": 33
+        },
+        {
+          "day_start": "2025-01-31",
+          "region": "Northwest",
+          "technology": "4G",
+          "measurement_count": 67,
+          "avg_throughput": "80.34",
+          "avg_latency": "88.26",
+          "p95_latency": "150.27",
+          "packet_loss_observed": 66,
+          "packet_loss_unknown": 1,
+          "provided_rows": 1,
+          "synthetic_rows": 66
+        }
+      ]
+    },
+    {
+      "query": 2,
+      "rows": 10,
+      "sample": [
+        {
+          "cell_id": "SYN0003",
+          "region": "South",
+          "technology": "4G",
+          "measurements": "24",
+          "congestion_pct": "20.83",
+          "avg_latency": "91.15"
+        },
+        {
+          "cell_id": "SYN0189",
+          "region": "Ural",
+          "technology": "4G",
+          "measurements": "24",
+          "congestion_pct": "20.83",
+          "avg_latency": "92.68"
+        },
+        {
+          "cell_id": "SYN0399",
+          "region": "Ural",
+          "technology": "4G",
+          "measurements": "24",
+          "congestion_pct": "20.83",
+          "avg_latency": "84.81"
+        }
+      ]
+    },
+    {
+      "query": 3,
+      "rows": 127,
+      "sample": [
+        {
+          "day_start": "2025-01-30",
+          "region": "Northwest",
+          "unresolved_high_critical": "4"
+        },
+        {
+          "day_start": "2025-01-30",
+          "region": "Ural",
+          "unresolved_high_critical": "3"
+        },
+        {
+          "day_start": "2025-01-30",
+          "region": "South",
+          "unresolved_high_critical": "2"
+        }
+      ]
+    },
+    {
+      "query": 4,
+      "rows": 155,
+      "sample": [
+        {
+          "cell_id": "1",
+          "day_utc": "2025-01-01 00:00:00+00:00",
+          "kpi_count": 24,
+          "avg_throughput": 50.09899322511424,
+          "avg_latency": 120.76055270139584
+        },
+        {
+          "cell_id": "1",
+          "day_utc": "2025-01-02 00:00:00+00:00",
+          "kpi_count": 24,
+          "avg_throughput": 54.42209370744404,
+          "avg_latency": 116.04349462631056
+        },
+        {
+          "cell_id": "1",
+          "day_utc": "2025-01-03 00:00:00+00:00",
+          "kpi_count": 24,
+          "avg_throughput": 53.79421419507452,
+          "avg_latency": 127.56123209627991
+        }
+      ]
+    },
+    {
+      "query": 5,
+      "rows": 1,
+      "sample": [
+        {
+          "dataset": "network_kpi",
+          "source_file": "kpi/003_kpi_increment.csv",
+          "row_number": 7,
+          "reason_codes": [
+            "RANGE_LATENCY"
+          ],
+          "raw_payload": {
+            "region": "Central",
+            "cell_id": "SYN0001",
+            "latency": "-5",
+            "weather": "Clear",
+            "timestamp": "2025-01-31T02:00:00Z",
+            "congestion": "0",
+            "technology": "4G",
+            "throughput": "46.645",
+            "packet_loss": "2.013",
+            "source_kind": "synthetic_fault",
+            "upload_speed": "5.819",
+            "traffic_volume": "25.352",
+            "prb_utilization": "32.919",
+            "users_connected": "378"
+          }
+        }
+      ]
+    }
+  ]
+}

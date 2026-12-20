@@ -1,0 +1,89 @@
+name: telecom-data-pipeline
+x-telecom-common: &telecom-common
+  build:
+    context: .
+    dockerfile: Dockerfile
+  image: telecom-data-pipeline:local
+  environment: &telecom-environment
+    TELECOM_DSN: "postgresql://telecom:${TELECOM_DB_PASSWORD:-telecom_dev_only}@postgres:5432/telecom"
+    TELECOM_DATA_DIR: /opt/telecom/data/raw
+    TELECOM_REPORT_DIR: /opt/telecom/reports/team
+    TELECOM_FRESHNESS_MODE: "${TELECOM_FRESHNESS_MODE:-dataset}"
+    TELECOM_EXPECTED_AS_OF: "${TELECOM_EXPECTED_AS_OF:-2025-01-31T00:00:00Z}"
+    TELECOM_MAX_STALENESS_HOURS: "${TELECOM_MAX_STALENESS_HOURS:-24}"
+    TELECOM_MAX_FUTURE_HOURS: "${TELECOM_MAX_FUTURE_HOURS:-48}"
+    TELECOM_LATE_GRACE_HOURS: "${TELECOM_LATE_GRACE_HOURS:-24}"
+    TELECOM_MIN_KPI: "${TELECOM_MIN_KPI:-10000}"
+    TELECOM_MIN_EVENTS: "${TELECOM_MIN_EVENTS:-1000}"
+    TELECOM_MIN_INFRASTRUCTURE: "${TELECOM_MIN_INFRASTRUCTURE:-500}"
+    TELECOM_MAX_QUARANTINE_PCT: "${TELECOM_MAX_QUARANTINE_PCT:-2.0}"
+    TELECOM_TASK_RETRIES: "${TELECOM_TASK_RETRIES:-2}"
+    TELECOM_PREPARE_DEMO: "${TELECOM_PREPARE_DEMO:-1}"
+    TELECOM_SPARK_MASTER: "local[2]"
+    SPARK_LOCAL_IP: "127.0.0.1"
+    PYSPARK_PYTHON: python
+    AIRFLOW_HOME: /opt/airflow
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+    AIRFLOW__CORE__DAGS_FOLDER: /opt/telecom/dags
+    AIRFLOW__CORE__PARALLELISM: "6"
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: "postgresql+psycopg2://telecom:${TELECOM_DB_PASSWORD:-telecom_dev_only}@postgres:5432/airflow_meta"
+    AIRFLOW_CONN_TELECOM_WAREHOUSE: "postgresql://telecom:${TELECOM_DB_PASSWORD:-telecom_dev_only}@postgres:5432/telecom"
+    AIRFLOW_CONN_TELECOM_FILES: '{"conn_type":"fs","extra":{"path":"/"}}'
+    AIRFLOW__WEBSERVER__SECRET_KEY: "${AIRFLOW_SECRET_KEY:-local_demo_only_change_me}"
+    AIRFLOW_ADMIN_USERNAME: "${AIRFLOW_ADMIN_USERNAME:-admin}"
+    AIRFLOW_ADMIN_PASSWORD: "${AIRFLOW_ADMIN_PASSWORD:-admin_demo_only}"
+  volumes:
+    - ./data/raw:/opt/telecom/data/raw
+    - ./reports/team:/opt/telecom/reports/team
+    - airflow_logs:/opt/airflow/logs
+  depends_on:
+    postgres:
+      condition: service_healthy
+services:
+  postgres:
+    image: postgres:16.6
+    environment:
+      POSTGRES_DB: telecom
+      POSTGRES_USER: telecom
+      POSTGRES_PASSWORD: "${TELECOM_DB_PASSWORD:-telecom_dev_only}"
+    ports:
+      - "127.0.0.1:${TELECOM_PG_PORT:-55432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./config/create_airflow_db.sql:/docker-entrypoint-initdb.d/01-airflow.sql:ro
+    # Ждём готовности хранилища и отдельной базы метаданных, а не только временного сервера запуска.
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -h 127.0.0.1 -U telecom -d telecom && PGPASSWORD=$$POSTGRES_PASSWORD psql -h 127.0.0.1 -U telecom -d airflow_meta -tAc 'SELECT 1' >/dev/null"]
+      interval: 3s
+      timeout: 4s
+      retries: 40
+  pipeline:
+    <<: *telecom-common
+    command: ["python","-m","src.pipeline","demo"]
+  airflow-init:
+    <<: *telecom-common
+    command: ["bash","scripts/airflow_init.sh"]
+  airflow-scheduler:
+    <<: *telecom-common
+    command: ["airflow","scheduler"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      airflow-init:
+        condition: service_completed_successfully
+    restart: on-failure
+  airflow-webserver:
+    <<: *telecom-common
+    command: ["airflow","webserver","--port","8080"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      airflow-init:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:${AIRFLOW_WEB_PORT:-8080}:8080"
+    restart: on-failure
+volumes:
+  postgres_data:
+  airflow_logs:

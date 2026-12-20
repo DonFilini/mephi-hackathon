@@ -1,0 +1,6 @@
+# Runtime tested on Python 3.12, PySpark 4.0.1 + Java 21, PostgreSQL 16.
+pyspark==4.0.1
+py4j==0.10.9.9
+psycopg[binary]==3.2.9
+typing-extensions==4.16.0
+tzdata==2025.2; sys_platform == "win32"

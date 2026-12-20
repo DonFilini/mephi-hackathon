@@ -1,0 +1,1830 @@
+{
+  "airflow_version": "2.10.5",
+  "dag_id": "telecom_pipeline",
+  "schedule": "@daily",
+  "task_types": {
+    "init_warehouse": "PythonOperator",
+    "wait_kpi": "FileSensor",
+    "wait_events": "FileSensor",
+    "wait_infrastructure": "FileSensor",
+    "load_kpi": "PythonOperator",
+    "load_events": "PythonOperator",
+    "load_infrastructure": "PythonOperator",
+    "build_silver": "PythonOperator",
+    "audit_quality": "PythonOperator",
+    "sql_check_integrity": "SQLCheckOperator",
+    "sql_value_check_critical": "SQLValueCheckOperator",
+    "build_gold": "PythonOperator",
+    "publish_dashboard": "PythonOperator"
+  },
+  "phases": {
+    "batch": {
+      "dag_run_id": "manual__2025-02-01T12:00:00+00:00",
+      "state": "success",
+      "tasks": {
+        "init_warehouse": "success",
+        "wait_kpi": "success",
+        "wait_events": "success",
+        "wait_infrastructure": "success",
+        "load_kpi": "success",
+        "load_events": "success",
+        "load_infrastructure": "success",
+        "build_silver": "success",
+        "audit_quality": "success",
+        "sql_check_integrity": "success",
+        "sql_value_check_critical": "success",
+        "build_gold": "success",
+        "publish_dashboard": "success"
+      },
+      "pipeline_run_id": "airflow_21c070f742d05b145b0fd9f9b30d21c713733d80e7d74efe89e4db03712aefa8",
+      "audit": {
+        "status": "PASSED",
+        "check_count": 15,
+        "critical_failed": 0,
+        "warning_failed": 0
+      },
+      "callbacks": [],
+      "report": {
+        "airflow_dag_id": "telecom_pipeline",
+        "airflow_run_id": "manual__2025-02-01T12:00:00+00:00",
+        "pipeline_run_id": "airflow_21c070f742d05b145b0fd9f9b30d21c713733d80e7d74efe89e4db03712aefa8",
+        "ingestion": [
+          {
+            "dataset": "network_infrastructure",
+            "inserted_files": 1,
+            "skipped_files": 0,
+            "inserted_rows": 500,
+            "files": [
+              {
+                "file": "infrastructure/001_reference.csv",
+                "sha256": "f22b3172debbf206d8358855235c1dc4db889e711fee8c1c1c1783164a196df5",
+                "rows": 500,
+                "state": "loaded"
+              }
+            ]
+          },
+          {
+            "dataset": "network_kpi",
+            "inserted_files": 2,
+            "skipped_files": 0,
+            "inserted_rows": 15485,
+            "files": [
+              {
+                "file": "kpi/001_provided.csv",
+                "sha256": "fbcda0dafb37188791ed5c2aebea5dbbf1be3b33c4083b1a2969790140f13b01",
+                "rows": 3605,
+                "state": "loaded"
+              },
+              {
+                "file": "kpi/002_synthetic_extension.csv",
+                "sha256": "8cf1503cbfa0d8d73ac78ad9557ee93d7ec6824cd6e1c9fc85041f304ba0f6c6",
+                "rows": 11880,
+                "state": "loaded"
+              }
+            ]
+          },
+          {
+            "dataset": "network_events",
+            "inserted_files": 1,
+            "skipped_files": 0,
+            "inserted_rows": 1200,
+            "files": [
+              {
+                "file": "events/001_events.json",
+                "sha256": "ad1a5aadd47b6dc45c448abb27dc022e0c51a5b7f6fe6881c136a0c64049a7a7",
+                "rows": 1200,
+                "state": "loaded"
+              }
+            ]
+          }
+        ],
+        "silver": {
+          "run_id": "15a8371d-6c5b-4e10-ad8e-a3a911308151",
+          "started_at": "2026-12-10T22:02:44.568804+00:00",
+          "late_grace_hours": 24,
+          "datasets": {
+            "network_infrastructure": {
+              "bronze": 500,
+              "silver": 500,
+              "quarantine": 0,
+              "reasons": {},
+              "late_accepted": 0,
+              "silver_by_source_kind": {
+                "synthetic_reference": 500
+              }
+            },
+            "network_kpi": {
+              "bronze": 15485,
+              "silver": 15485,
+              "quarantine": 0,
+              "reasons": {},
+              "late_accepted": 0,
+              "silver_by_source_kind": {
+                "provided": 3605,
+                "synthetic_extension": 11880
+              }
+            },
+            "network_events": {
+              "bronze": 1200,
+              "silver": 1200,
+              "quarantine": 0,
+              "reasons": {},
+              "late_accepted": 0,
+              "silver_by_source_kind": {
+                "synthetic_events": 1200
+              }
+            }
+          },
+          "writes": {
+            "network_infrastructure": {
+              "inserted_or_changed": 500,
+              "removed_stale": 0
+            },
+            "network_kpi": {
+              "inserted_or_changed": 15485,
+              "removed_stale": 0
+            },
+            "network_events": {
+              "inserted_or_changed": 1200,
+              "removed_stale": 0
+            },
+            "quarantine": {
+              "inserted_or_changed": 0,
+              "removed_stale": 0
+            }
+          },
+          "elapsed_seconds": 10.158
+        },
+        "dq": {
+          "pipeline_run_id": "airflow_21c070f742d05b145b0fd9f9b30d21c713733d80e7d74efe89e4db03712aefa8",
+          "silver_run_id": "15a8371d-6c5b-4e10-ad8e-a3a911308151",
+          "reference_dttm": "2025-01-31T00:00:00+00:00",
+          "status": "PASSED",
+          "check_count": 15,
+          "critical_failed": 0,
+          "warning_failed": 0,
+          "results": [
+            {
+              "check_name": "schema_contract",
+              "category": "schema",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 0.0,
+              "expectation": "= 0",
+              "detail": "Обязательные столбцы, типы PostgreSQL и допустимость NULL"
+            },
+            {
+              "check_name": "required_values",
+              "category": "completeness",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 0.0,
+              "expectation": "= 0",
+              "detail": "Обязательные поля по профилю KPI, справочнику и событиям"
+            },
+            {
+              "check_name": "business_keys",
+              "category": "uniqueness",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 0.0,
+              "expectation": "= 0",
+              "detail": "Уникальность ключей KPI, событий, инфраструктуры и карантина"
+            },
+            {
+              "check_name": "reference_consistency",
+              "category": "referential_integrity",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 0.0,
+              "expectation": "= 0",
+              "detail": "Нет записей без связи; регион и технология совпадают со справочником"
+            },
+            {
+              "check_name": "kpi_and_enums_ranges",
+              "category": "ranges",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 0.0,
+              "expectation": "= 0",
+              "detail": "Числовые диапазоны KPI и допустимые значения перечислений"
+            },
+            {
+              "check_name": "kpi_freshness",
+              "category": "freshness",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 0.0,
+              "expectation": "= 0",
+              "detail": "Максимальное время KPI попадает в опорное окно"
+            },
+            {
+              "check_name": "events_freshness",
+              "category": "freshness",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 0.0,
+              "expectation": "= 0",
+              "detail": "Максимальное время событий попадает в опорное окно"
+            },
+            {
+              "check_name": "bronze_disposition",
+              "category": "reconciliation",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 0.0,
+              "expectation": "= 0",
+              "detail": "Для каждой строки Bronze есть ровно один результат обработки"
+            },
+            {
+              "check_name": "file_ledger",
+              "category": "reconciliation",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 0.0,
+              "expectation": "= 0",
+              "detail": "Счётчики реестра совпадают с числом строк Bronze"
+            },
+            {
+              "check_name": "quarantine_reason",
+              "category": "quarantine",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 0.0,
+              "expectation": "= 0",
+              "detail": "Для строки карантина сохранены исходные данные и причина"
+            },
+            {
+              "check_name": "provided_mapping",
+              "category": "provenance",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 0.0,
+              "expectation": "= 0",
+              "detail": "Исходное поле download_speed соответствует общему полю throughput"
+            },
+            {
+              "check_name": "min_kpi_rows",
+              "category": "volume",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 15485.0,
+              "expectation": ">= 10000",
+              "detail": "Минимальное число корректных строк KPI"
+            },
+            {
+              "check_name": "min_event_rows",
+              "category": "volume",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 1200.0,
+              "expectation": ">= 1000",
+              "detail": "Минимальное число корректных событий"
+            },
+            {
+              "check_name": "min_infrastructure_rows",
+              "category": "volume",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 500.0,
+              "expectation": ">= 500",
+              "detail": "Минимальное число корректных записей инфраструктуры"
+            },
+            {
+              "check_name": "quarantine_share",
+              "category": "monitoring",
+              "severity": "WARN",
+              "passed": true,
+              "observed": 0.0,
+              "expectation": "<= 2",
+              "detail": "Доля строк Bronze, направленных в карантин (%)"
+            }
+          ]
+        },
+        "gold": {
+          "build_id": "45a0affb-8df9-4dd6-833e-f737cdb93ee6",
+          "pipeline_run_id": "airflow_21c070f742d05b145b0fd9f9b30d21c713733d80e7d74efe89e4db03712aefa8",
+          "silver_run_id": "15a8371d-6c5b-4e10-ad8e-a3a911308151",
+          "marts": {
+            "cell_kpi_hourly": {
+              "rows": 15485,
+              "facts": 15485,
+              "sha256_including_updated_at": "d3a8401096c52d5b5184dbb25b359d27bb680377e5ff17e51c2ed468c8a6b14b"
+            },
+            "regional_kpi_daily": {
+              "rows": 165,
+              "facts": 15485,
+              "sha256_including_updated_at": "926eadcd9e73f16775212d34e1b5e73d235fd15a4ff240083d4d6a28c6faaf36"
+            },
+            "incidents_daily": {
+              "rows": 987,
+              "facts": 1200,
+              "sha256_including_updated_at": "2699f3fd54b11c0ad0684558878c3458fa3a34fc7fb12c1f567870223ea972ff"
+            }
+          },
+          "writes": {
+            "cell_kpi_hourly": {
+              "inserted_or_changed": 15485,
+              "removed_stale": 0
+            },
+            "regional_kpi_daily": {
+              "inserted_or_changed": 165,
+              "removed_stale": 0
+            },
+            "incidents_daily": {
+              "inserted_or_changed": 987,
+              "removed_stale": 0
+            }
+          }
+        },
+        "smoke": {
+          "counts": {
+            "network_infrastructure": {
+              "bronze": 500,
+              "silver": 500,
+              "quarantine": 0,
+              "reconciled": true
+            },
+            "network_kpi": {
+              "bronze": 15485,
+              "silver": 15485,
+              "quarantine": 0,
+              "reconciled": true
+            },
+            "network_events": {
+              "bronze": 1200,
+              "silver": 1200,
+              "quarantine": 0,
+              "reconciled": true
+            }
+          },
+          "violations": {
+            "kpi_duplicate_keys": 0,
+            "events_duplicate_keys": 0,
+            "infrastructure_duplicate_keys": 0,
+            "kpi_orphans": 0,
+            "events_orphans": 0,
+            "kpi_bad_ranges": 0,
+            "kpi_bad_metadata": 0,
+            "events_bad_metadata": 0,
+            "silver_without_bronze": 0,
+            "silver_quarantine_overlap": 0
+          },
+          "fingerprints": {
+            "silver.network_infrastructure": "47a3b26e293ac353cef6aba7d8837a298138ef2b296a0153e23763097516625b",
+            "silver.network_kpi": "a78c60ecc788b86d29078a90db87713e207a5759f22da3a5a9bb7bd8a847e852",
+            "silver.network_events": "a6020925fb2e45546df88d5311fd9a427fc7e2846fabdca354049135e4db2569",
+            "quarantine.records": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "late": {
+            "network_kpi": 0,
+            "network_events": 0
+          },
+          "kpi_by_source_kind": {
+            "provided": 3605,
+            "synthetic_extension": 11880
+          },
+          "provided_profile_count": 3605,
+          "provided_unavailable_metrics_are_null": 3605,
+          "quarantine_reasons": [],
+          "file_count": 4,
+          "analytical_sample": [
+            {
+              "region": "Central",
+              "technology": "4G",
+              "measurements": 1584,
+              "avg_throughput": 78.15,
+              "avg_latency": 87.16
+            },
+            {
+              "region": "Central",
+              "technology": "5G",
+              "measurements": 1513,
+              "avg_throughput": 146.6,
+              "avg_latency": 96.17
+            },
+            {
+              "region": "Northwest",
+              "technology": "4G",
+              "measurements": 2305,
+              "avg_throughput": 70.05,
+              "avg_latency": 93.59
+            },
+            {
+              "region": "Northwest",
+              "technology": "5G",
+              "measurements": 792,
+              "avg_throughput": 229.01,
+              "avg_latency": 86.48
+            },
+            {
+              "region": "Siberia",
+              "technology": "4G",
+              "measurements": 2305,
+              "avg_throughput": 71.11,
+              "avg_latency": 92.52
+            },
+            {
+              "region": "Siberia",
+              "technology": "5G",
+              "measurements": 792,
+              "avg_throughput": 229.08,
+              "avg_latency": 88.33
+            },
+            {
+              "region": "South",
+              "technology": "4G",
+              "measurements": 2305,
+              "avg_throughput": 70.03,
+              "avg_latency": 92.7
+            },
+            {
+              "region": "South",
+              "technology": "5G",
+              "measurements": 792,
+              "avg_throughput": 224.57,
+              "avg_latency": 86.24
+            },
+            {
+              "region": "Ural",
+              "technology": "4G",
+              "measurements": 1584,
+              "avg_throughput": 80.46,
+              "avg_latency": 87.23
+            },
+            {
+              "region": "Ural",
+              "technology": "5G",
+              "measurements": 1513,
+              "avg_throughput": 145.42,
+              "avg_latency": 95.89
+            }
+          ]
+        },
+        "dashboard": {
+          "dashboard": "/workspace/scratch/c0894cb8fede/telecom-data-pipeline-full/reports/team/airflow/dashboard.html",
+          "counts": {
+            "kpi": 15485,
+            "events": 1200,
+            "infrastructure": 500,
+            "quarantine": 0,
+            "files": 4,
+            "cell_mart": 15485,
+            "region_mart": 165,
+            "incident_mart": 987
+          }
+        }
+      }
+    },
+    "incremental": {
+      "dag_run_id": "manual__2025-02-02T12:00:00+00:00",
+      "state": "success",
+      "tasks": {
+        "init_warehouse": "success",
+        "wait_kpi": "success",
+        "wait_events": "success",
+        "wait_infrastructure": "success",
+        "load_kpi": "success",
+        "load_events": "success",
+        "load_infrastructure": "success",
+        "build_silver": "success",
+        "audit_quality": "success",
+        "sql_check_integrity": "success",
+        "sql_value_check_critical": "success",
+        "build_gold": "success",
+        "publish_dashboard": "success"
+      },
+      "pipeline_run_id": "airflow_5625bb4f8ef40fcdac4209064851ddb848e67f47be8171b88ec9cc76b21bfb26",
+      "audit": {
+        "status": "PASSED",
+        "check_count": 15,
+        "critical_failed": 0,
+        "warning_failed": 0
+      },
+      "callbacks": [],
+      "report": {
+        "airflow_dag_id": "telecom_pipeline",
+        "airflow_run_id": "manual__2025-02-02T12:00:00+00:00",
+        "pipeline_run_id": "airflow_5625bb4f8ef40fcdac4209064851ddb848e67f47be8171b88ec9cc76b21bfb26",
+        "ingestion": [
+          {
+            "dataset": "network_infrastructure",
+            "inserted_files": 1,
+            "skipped_files": 1,
+            "inserted_rows": 4,
+            "files": [
+              {
+                "file": "infrastructure/001_reference.csv",
+                "sha256": "f22b3172debbf206d8358855235c1dc4db889e711fee8c1c1c1783164a196df5",
+                "rows": 500,
+                "state": "skipped_same_content"
+              },
+              {
+                "file": "infrastructure/002_infrastructure_increment.csv",
+                "sha256": "156bd379fec3a91e98ed3eb91f3d8008ed26155a15a3598d1bab8402424661e2",
+                "rows": 4,
+                "state": "loaded"
+              }
+            ]
+          },
+          {
+            "dataset": "network_kpi",
+            "inserted_files": 1,
+            "skipped_files": 2,
+            "inserted_rows": 15,
+            "files": [
+              {
+                "file": "kpi/001_provided.csv",
+                "sha256": "fbcda0dafb37188791ed5c2aebea5dbbf1be3b33c4083b1a2969790140f13b01",
+                "rows": 3605,
+                "state": "skipped_same_content"
+              },
+              {
+                "file": "kpi/002_synthetic_extension.csv",
+                "sha256": "8cf1503cbfa0d8d73ac78ad9557ee93d7ec6824cd6e1c9fc85041f304ba0f6c6",
+                "rows": 11880,
+                "state": "skipped_same_content"
+              },
+              {
+                "file": "kpi/003_kpi_increment.csv",
+                "sha256": "c95caf7814fec2a91581b6b1253738b5ffe680424616ef71837c578a6c03eb58",
+                "rows": 15,
+                "state": "loaded"
+              }
+            ]
+          },
+          {
+            "dataset": "network_events",
+            "inserted_files": 1,
+            "skipped_files": 1,
+            "inserted_rows": 10,
+            "files": [
+              {
+                "file": "events/001_events.json",
+                "sha256": "ad1a5aadd47b6dc45c448abb27dc022e0c51a5b7f6fe6881c136a0c64049a7a7",
+                "rows": 1200,
+                "state": "skipped_same_content"
+              },
+              {
+                "file": "events/002_events_increment.jsonl",
+                "sha256": "cc8d3967410092ad8d03d8ec3f01ca7f6675ea923757fd2aaac077989f200404",
+                "rows": 10,
+                "state": "loaded"
+              }
+            ]
+          }
+        ],
+        "silver": {
+          "run_id": "def861df-99ed-4d86-9d13-f9857e0f8a5b",
+          "started_at": "2026-12-10T22:02:56.896368+00:00",
+          "late_grace_hours": 24,
+          "datasets": {
+            "network_infrastructure": {
+              "bronze": 504,
+              "silver": 501,
+              "quarantine": 3,
+              "reasons": {
+                "DUPLICATE_KEY": 1,
+                "INVALID_TECHNOLOGY": 1,
+                "MISSING_CITY": 1
+              },
+              "late_accepted": 0,
+              "silver_by_source_kind": {
+                "synthetic_reference": 501
+              }
+            },
+            "network_kpi": {
+              "bronze": 15500,
+              "silver": 15488,
+              "quarantine": 12,
+              "reasons": {
+                "DUPLICATE_KEY": 1,
+                "INVALID_THROUGHPUT": 1,
+                "INVALID_TIMESTAMP": 2,
+                "MISSING_CELL_ID": 1,
+                "MISSING_LATENCY": 1,
+                "MISSING_PACKET_LOSS": 1,
+                "MISSING_PRB_UTILIZATION": 1,
+                "MISSING_THROUGHPUT": 1,
+                "MISSING_TRAFFIC_VOLUME": 2,
+                "PARSE_OR_SCHEMA_ERROR": 1,
+                "RANGE_LATENCY": 1,
+                "RANGE_PACKET_LOSS": 1,
+                "RANGE_PRB_UTILIZATION": 1,
+                "REGION_MISMATCH": 1,
+                "TECHNOLOGY_MISMATCH": 1,
+                "UNKNOWN_CELL_ID": 2
+              },
+              "late_accepted": 2,
+              "silver_by_source_kind": {
+                "provided": 3605,
+                "synthetic_extension": 11880,
+                "synthetic_increment": 3
+              }
+            },
+            "network_events": {
+              "bronze": 1210,
+              "silver": 1204,
+              "quarantine": 6,
+              "reasons": {
+                "DUPLICATE_KEY": 1,
+                "INVALID_EVENT_TIMESTAMP": 3,
+                "INVALID_RESOLUTION_STATUS": 2,
+                "INVALID_SEVERITY": 3,
+                "MISSING_CELL_ID": 2,
+                "MISSING_EVENT_ID": 2,
+                "MISSING_EVENT_TYPE": 2,
+                "PARSE_OR_SCHEMA_ERROR": 2,
+                "UNKNOWN_CELL_ID": 1
+              },
+              "late_accepted": 2,
+              "silver_by_source_kind": {
+                "synthetic_events": 1200,
+                "synthetic_increment": 4
+              }
+            }
+          },
+          "writes": {
+            "network_infrastructure": {
+              "inserted_or_changed": 2,
+              "removed_stale": 0
+            },
+            "network_kpi": {
+              "inserted_or_changed": 4,
+              "removed_stale": 0
+            },
+            "network_events": {
+              "inserted_or_changed": 5,
+              "removed_stale": 0
+            },
+            "quarantine": {
+              "inserted_or_changed": 21,
+              "removed_stale": 0
+            }
+          },
+          "elapsed_seconds": 2.75
+        },
+        "dq": {
+          "pipeline_run_id": "airflow_5625bb4f8ef40fcdac4209064851ddb848e67f47be8171b88ec9cc76b21bfb26",
+          "silver_run_id": "def861df-99ed-4d86-9d13-f9857e0f8a5b",
+          "reference_dttm": "2025-01-31T00:00:00+00:00",
+          "status": "PASSED",
+          "check_count": 15,
+          "critical_failed": 0,
+          "warning_failed": 0,
+          "results": [
+            {
+              "check_name": "schema_contract",
+              "category": "schema",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 0.0,
+              "expectation": "= 0",
+              "detail": "Обязательные столбцы, типы PostgreSQL и допустимость NULL"
+            },
+            {
+              "check_name": "required_values",
+              "category": "completeness",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 0.0,
+              "expectation": "= 0",
+              "detail": "Обязательные поля по профилю KPI, справочнику и событиям"
+            },
+            {
+              "check_name": "business_keys",
+              "category": "uniqueness",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 0.0,
+              "expectation": "= 0",
+              "detail": "Уникальность ключей KPI, событий, инфраструктуры и карантина"
+            },
+            {
+              "check_name": "reference_consistency",
+              "category": "referential_integrity",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 0.0,
+              "expectation": "= 0",
+              "detail": "Нет записей без связи; регион и технология совпадают со справочником"
+            },
+            {
+              "check_name": "kpi_and_enums_ranges",
+              "category": "ranges",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 0.0,
+              "expectation": "= 0",
+              "detail": "Числовые диапазоны KPI и допустимые значения перечислений"
+            },
+            {
+              "check_name": "kpi_freshness",
+              "category": "freshness",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 0.0,
+              "expectation": "= 0",
+              "detail": "Максимальное время KPI попадает в опорное окно"
+            },
+            {
+              "check_name": "events_freshness",
+              "category": "freshness",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 0.0,
+              "expectation": "= 0",
+              "detail": "Максимальное время событий попадает в опорное окно"
+            },
+            {
+              "check_name": "bronze_disposition",
+              "category": "reconciliation",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 0.0,
+              "expectation": "= 0",
+              "detail": "Для каждой строки Bronze есть ровно один результат обработки"
+            },
+            {
+              "check_name": "file_ledger",
+              "category": "reconciliation",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 0.0,
+              "expectation": "= 0",
+              "detail": "Счётчики реестра совпадают с числом строк Bronze"
+            },
+            {
+              "check_name": "quarantine_reason",
+              "category": "quarantine",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 0.0,
+              "expectation": "= 0",
+              "detail": "Для строки карантина сохранены исходные данные и причина"
+            },
+            {
+              "check_name": "provided_mapping",
+              "category": "provenance",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 0.0,
+              "expectation": "= 0",
+              "detail": "Исходное поле download_speed соответствует общему полю throughput"
+            },
+            {
+              "check_name": "min_kpi_rows",
+              "category": "volume",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 15488.0,
+              "expectation": ">= 10000",
+              "detail": "Минимальное число корректных строк KPI"
+            },
+            {
+              "check_name": "min_event_rows",
+              "category": "volume",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 1204.0,
+              "expectation": ">= 1000",
+              "detail": "Минимальное число корректных событий"
+            },
+            {
+              "check_name": "min_infrastructure_rows",
+              "category": "volume",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 501.0,
+              "expectation": ">= 500",
+              "detail": "Минимальное число корректных записей инфраструктуры"
+            },
+            {
+              "check_name": "quarantine_share",
+              "category": "monitoring",
+              "severity": "WARN",
+              "passed": true,
+              "observed": 0.12199372603694666,
+              "expectation": "<= 2",
+              "detail": "Доля строк Bronze, направленных в карантин (%)"
+            }
+          ]
+        },
+        "gold": {
+          "build_id": "a7543145-978e-464f-a94b-fee05e930d51",
+          "pipeline_run_id": "airflow_5625bb4f8ef40fcdac4209064851ddb848e67f47be8171b88ec9cc76b21bfb26",
+          "silver_run_id": "def861df-99ed-4d86-9d13-f9857e0f8a5b",
+          "marts": {
+            "cell_kpi_hourly": {
+              "rows": 15488,
+              "facts": 15488,
+              "sha256_including_updated_at": "1102b799cb55f90e2146934503d8071b0031960307ad5f6712159ab3964199de"
+            },
+            "regional_kpi_daily": {
+              "rows": 167,
+              "facts": 15488,
+              "sha256_including_updated_at": "2995db976d1b60a6acd5664eb6a511530fc0200b4551d167081d17337da083d6"
+            },
+            "incidents_daily": {
+              "rows": 990,
+              "facts": 1204,
+              "sha256_including_updated_at": "da34e695dc164e27265f5225c426abd319c8964978def1a0c3ce545921eea156"
+            }
+          },
+          "writes": {
+            "cell_kpi_hourly": {
+              "inserted_or_changed": 3,
+              "removed_stale": 0
+            },
+            "regional_kpi_daily": {
+              "inserted_or_changed": 3,
+              "removed_stale": 0
+            },
+            "incidents_daily": {
+              "inserted_or_changed": 4,
+              "removed_stale": 0
+            }
+          }
+        },
+        "smoke": {
+          "counts": {
+            "network_infrastructure": {
+              "bronze": 504,
+              "silver": 501,
+              "quarantine": 3,
+              "reconciled": true
+            },
+            "network_kpi": {
+              "bronze": 15500,
+              "silver": 15488,
+              "quarantine": 12,
+              "reconciled": true
+            },
+            "network_events": {
+              "bronze": 1210,
+              "silver": 1204,
+              "quarantine": 6,
+              "reconciled": true
+            }
+          },
+          "violations": {
+            "kpi_duplicate_keys": 0,
+            "events_duplicate_keys": 0,
+            "infrastructure_duplicate_keys": 0,
+            "kpi_orphans": 0,
+            "events_orphans": 0,
+            "kpi_bad_ranges": 0,
+            "kpi_bad_metadata": 0,
+            "events_bad_metadata": 0,
+            "silver_without_bronze": 0,
+            "silver_quarantine_overlap": 0
+          },
+          "fingerprints": {
+            "silver.network_infrastructure": "38ccecc675c1e86eaedb391040dbe870d2fbe679f7fc53566738492df4d389f8",
+            "silver.network_kpi": "6ba08f03e7b13fce859c6f0066ddd775969dacdf843fd8bc785d907ee699a79f",
+            "silver.network_events": "845d2fd23b2d171da574bec42a1cddc2a4fb8040dca00e8a04c19a7f4d7f382a",
+            "quarantine.records": "a4e828742f718e59264c71238f7ef8974803abc01ab1ce628ccfb6665c158769"
+          },
+          "late": {
+            "network_kpi": 2,
+            "network_events": 2
+          },
+          "kpi_by_source_kind": {
+            "provided": 3605,
+            "synthetic_extension": 11880,
+            "synthetic_increment": 3
+          },
+          "provided_profile_count": 3605,
+          "provided_unavailable_metrics_are_null": 3605,
+          "quarantine_reasons": [
+            {
+              "dataset": "network_events",
+              "reason": "DUPLICATE_KEY",
+              "rows": 1
+            },
+            {
+              "dataset": "network_events",
+              "reason": "INVALID_EVENT_TIMESTAMP",
+              "rows": 3
+            },
+            {
+              "dataset": "network_events",
+              "reason": "INVALID_RESOLUTION_STATUS",
+              "rows": 2
+            },
+            {
+              "dataset": "network_events",
+              "reason": "INVALID_SEVERITY",
+              "rows": 3
+            },
+            {
+              "dataset": "network_events",
+              "reason": "MISSING_CELL_ID",
+              "rows": 2
+            },
+            {
+              "dataset": "network_events",
+              "reason": "MISSING_EVENT_ID",
+              "rows": 2
+            },
+            {
+              "dataset": "network_events",
+              "reason": "MISSING_EVENT_TYPE",
+              "rows": 2
+            },
+            {
+              "dataset": "network_events",
+              "reason": "PARSE_OR_SCHEMA_ERROR",
+              "rows": 2
+            },
+            {
+              "dataset": "network_events",
+              "reason": "UNKNOWN_CELL_ID",
+              "rows": 1
+            },
+            {
+              "dataset": "network_infrastructure",
+              "reason": "DUPLICATE_KEY",
+              "rows": 1
+            },
+            {
+              "dataset": "network_infrastructure",
+              "reason": "INVALID_TECHNOLOGY",
+              "rows": 1
+            },
+            {
+              "dataset": "network_infrastructure",
+              "reason": "MISSING_CITY",
+              "rows": 1
+            },
+            {
+              "dataset": "network_kpi",
+              "reason": "DUPLICATE_KEY",
+              "rows": 1
+            },
+            {
+              "dataset": "network_kpi",
+              "reason": "INVALID_THROUGHPUT",
+              "rows": 1
+            },
+            {
+              "dataset": "network_kpi",
+              "reason": "INVALID_TIMESTAMP",
+              "rows": 2
+            },
+            {
+              "dataset": "network_kpi",
+              "reason": "MISSING_CELL_ID",
+              "rows": 1
+            },
+            {
+              "dataset": "network_kpi",
+              "reason": "MISSING_LATENCY",
+              "rows": 1
+            },
+            {
+              "dataset": "network_kpi",
+              "reason": "MISSING_PACKET_LOSS",
+              "rows": 1
+            },
+            {
+              "dataset": "network_kpi",
+              "reason": "MISSING_PRB_UTILIZATION",
+              "rows": 1
+            },
+            {
+              "dataset": "network_kpi",
+              "reason": "MISSING_THROUGHPUT",
+              "rows": 1
+            },
+            {
+              "dataset": "network_kpi",
+              "reason": "MISSING_TRAFFIC_VOLUME",
+              "rows": 2
+            },
+            {
+              "dataset": "network_kpi",
+              "reason": "PARSE_OR_SCHEMA_ERROR",
+              "rows": 1
+            },
+            {
+              "dataset": "network_kpi",
+              "reason": "RANGE_LATENCY",
+              "rows": 1
+            },
+            {
+              "dataset": "network_kpi",
+              "reason": "RANGE_PACKET_LOSS",
+              "rows": 1
+            },
+            {
+              "dataset": "network_kpi",
+              "reason": "RANGE_PRB_UTILIZATION",
+              "rows": 1
+            },
+            {
+              "dataset": "network_kpi",
+              "reason": "REGION_MISMATCH",
+              "rows": 1
+            },
+            {
+              "dataset": "network_kpi",
+              "reason": "TECHNOLOGY_MISMATCH",
+              "rows": 1
+            },
+            {
+              "dataset": "network_kpi",
+              "reason": "UNKNOWN_CELL_ID",
+              "rows": 2
+            }
+          ],
+          "file_count": 7,
+          "analytical_sample": [
+            {
+              "region": "Central",
+              "technology": "4G",
+              "measurements": 1587,
+              "avg_throughput": 78.15,
+              "avg_latency": 87.13
+            },
+            {
+              "region": "Central",
+              "technology": "5G",
+              "measurements": 1513,
+              "avg_throughput": 146.6,
+              "avg_latency": 96.17
+            },
+            {
+              "region": "Northwest",
+              "technology": "4G",
+              "measurements": 2305,
+              "avg_throughput": 70.05,
+              "avg_latency": 93.59
+            },
+            {
+              "region": "Northwest",
+              "technology": "5G",
+              "measurements": 792,
+              "avg_throughput": 229.01,
+              "avg_latency": 86.48
+            },
+            {
+              "region": "Siberia",
+              "technology": "4G",
+              "measurements": 2305,
+              "avg_throughput": 71.11,
+              "avg_latency": 92.52
+            },
+            {
+              "region": "Siberia",
+              "technology": "5G",
+              "measurements": 792,
+              "avg_throughput": 229.08,
+              "avg_latency": 88.33
+            },
+            {
+              "region": "South",
+              "technology": "4G",
+              "measurements": 2305,
+              "avg_throughput": 70.03,
+              "avg_latency": 92.7
+            },
+            {
+              "region": "South",
+              "technology": "5G",
+              "measurements": 792,
+              "avg_throughput": 224.57,
+              "avg_latency": 86.24
+            },
+            {
+              "region": "Ural",
+              "technology": "4G",
+              "measurements": 1584,
+              "avg_throughput": 80.46,
+              "avg_latency": 87.23
+            },
+            {
+              "region": "Ural",
+              "technology": "5G",
+              "measurements": 1513,
+              "avg_throughput": 145.42,
+              "avg_latency": 95.89
+            }
+          ]
+        },
+        "dashboard": {
+          "dashboard": "/workspace/scratch/c0894cb8fede/telecom-data-pipeline-full/reports/team/airflow/dashboard.html",
+          "counts": {
+            "kpi": 15488,
+            "events": 1204,
+            "infrastructure": 501,
+            "quarantine": 21,
+            "files": 7,
+            "cell_mart": 15488,
+            "region_mart": 167,
+            "incident_mart": 990
+          }
+        }
+      }
+    },
+    "retry": {
+      "dag_run_id": "manual__2025-02-03T12:00:00+00:00",
+      "state": "success",
+      "tasks": {
+        "init_warehouse": "success",
+        "wait_kpi": "success",
+        "wait_events": "success",
+        "wait_infrastructure": "success",
+        "load_kpi": "success",
+        "load_events": "success",
+        "load_infrastructure": "success",
+        "build_silver": "success",
+        "audit_quality": "success",
+        "sql_check_integrity": "success",
+        "sql_value_check_critical": "success",
+        "build_gold": "success",
+        "publish_dashboard": "success"
+      },
+      "pipeline_run_id": "airflow_22a7fbadfc516ba29edf98f0319d9c6f59d7ce05ef9c8573258f33bf4d2bc321",
+      "audit": {
+        "status": "PASSED",
+        "check_count": 15,
+        "critical_failed": 0,
+        "warning_failed": 0
+      },
+      "callbacks": [],
+      "report": {
+        "airflow_dag_id": "telecom_pipeline",
+        "airflow_run_id": "manual__2025-02-03T12:00:00+00:00",
+        "pipeline_run_id": "airflow_22a7fbadfc516ba29edf98f0319d9c6f59d7ce05ef9c8573258f33bf4d2bc321",
+        "ingestion": [
+          {
+            "dataset": "network_infrastructure",
+            "inserted_files": 0,
+            "skipped_files": 2,
+            "inserted_rows": 0,
+            "files": [
+              {
+                "file": "infrastructure/001_reference.csv",
+                "sha256": "f22b3172debbf206d8358855235c1dc4db889e711fee8c1c1c1783164a196df5",
+                "rows": 500,
+                "state": "skipped_same_content"
+              },
+              {
+                "file": "infrastructure/002_infrastructure_increment.csv",
+                "sha256": "156bd379fec3a91e98ed3eb91f3d8008ed26155a15a3598d1bab8402424661e2",
+                "rows": 4,
+                "state": "skipped_same_content"
+              }
+            ]
+          },
+          {
+            "dataset": "network_kpi",
+            "inserted_files": 0,
+            "skipped_files": 3,
+            "inserted_rows": 0,
+            "files": [
+              {
+                "file": "kpi/001_provided.csv",
+                "sha256": "fbcda0dafb37188791ed5c2aebea5dbbf1be3b33c4083b1a2969790140f13b01",
+                "rows": 3605,
+                "state": "skipped_same_content"
+              },
+              {
+                "file": "kpi/002_synthetic_extension.csv",
+                "sha256": "8cf1503cbfa0d8d73ac78ad9557ee93d7ec6824cd6e1c9fc85041f304ba0f6c6",
+                "rows": 11880,
+                "state": "skipped_same_content"
+              },
+              {
+                "file": "kpi/003_kpi_increment.csv",
+                "sha256": "c95caf7814fec2a91581b6b1253738b5ffe680424616ef71837c578a6c03eb58",
+                "rows": 15,
+                "state": "skipped_same_content"
+              }
+            ]
+          },
+          {
+            "dataset": "network_events",
+            "inserted_files": 0,
+            "skipped_files": 2,
+            "inserted_rows": 0,
+            "files": [
+              {
+                "file": "events/001_events.json",
+                "sha256": "ad1a5aadd47b6dc45c448abb27dc022e0c51a5b7f6fe6881c136a0c64049a7a7",
+                "rows": 1200,
+                "state": "skipped_same_content"
+              },
+              {
+                "file": "events/002_events_increment.jsonl",
+                "sha256": "cc8d3967410092ad8d03d8ec3f01ca7f6675ea923757fd2aaac077989f200404",
+                "rows": 10,
+                "state": "skipped_same_content"
+              }
+            ]
+          }
+        ],
+        "silver": {
+          "run_id": "be62607a-86d0-44f1-b9a8-20810be9eed9",
+          "started_at": "2026-12-10T22:03:01.609317+00:00",
+          "late_grace_hours": 24,
+          "datasets": {
+            "network_infrastructure": {
+              "bronze": 504,
+              "silver": 501,
+              "quarantine": 3,
+              "reasons": {
+                "DUPLICATE_KEY": 1,
+                "INVALID_TECHNOLOGY": 1,
+                "MISSING_CITY": 1
+              },
+              "late_accepted": 0,
+              "silver_by_source_kind": {
+                "synthetic_reference": 501
+              }
+            },
+            "network_kpi": {
+              "bronze": 15500,
+              "silver": 15488,
+              "quarantine": 12,
+              "reasons": {
+                "DUPLICATE_KEY": 1,
+                "INVALID_THROUGHPUT": 1,
+                "INVALID_TIMESTAMP": 2,
+                "MISSING_CELL_ID": 1,
+                "MISSING_LATENCY": 1,
+                "MISSING_PACKET_LOSS": 1,
+                "MISSING_PRB_UTILIZATION": 1,
+                "MISSING_THROUGHPUT": 1,
+                "MISSING_TRAFFIC_VOLUME": 2,
+                "PARSE_OR_SCHEMA_ERROR": 1,
+                "RANGE_LATENCY": 1,
+                "RANGE_PACKET_LOSS": 1,
+                "RANGE_PRB_UTILIZATION": 1,
+                "REGION_MISMATCH": 1,
+                "TECHNOLOGY_MISMATCH": 1,
+                "UNKNOWN_CELL_ID": 2
+              },
+              "late_accepted": 2,
+              "silver_by_source_kind": {
+                "provided": 3605,
+                "synthetic_extension": 11880,
+                "synthetic_increment": 3
+              }
+            },
+            "network_events": {
+              "bronze": 1210,
+              "silver": 1204,
+              "quarantine": 6,
+              "reasons": {
+                "DUPLICATE_KEY": 1,
+                "INVALID_EVENT_TIMESTAMP": 3,
+                "INVALID_RESOLUTION_STATUS": 2,
+                "INVALID_SEVERITY": 3,
+                "MISSING_CELL_ID": 2,
+                "MISSING_EVENT_ID": 2,
+                "MISSING_EVENT_TYPE": 2,
+                "PARSE_OR_SCHEMA_ERROR": 2,
+                "UNKNOWN_CELL_ID": 1
+              },
+              "late_accepted": 2,
+              "silver_by_source_kind": {
+                "synthetic_events": 1200,
+                "synthetic_increment": 4
+              }
+            }
+          },
+          "writes": {
+            "network_infrastructure": {
+              "inserted_or_changed": 0,
+              "removed_stale": 0
+            },
+            "network_kpi": {
+              "inserted_or_changed": 0,
+              "removed_stale": 0
+            },
+            "network_events": {
+              "inserted_or_changed": 0,
+              "removed_stale": 0
+            },
+            "quarantine": {
+              "inserted_or_changed": 0,
+              "removed_stale": 0
+            }
+          },
+          "elapsed_seconds": 2.864
+        },
+        "dq": {
+          "pipeline_run_id": "airflow_22a7fbadfc516ba29edf98f0319d9c6f59d7ce05ef9c8573258f33bf4d2bc321",
+          "silver_run_id": "be62607a-86d0-44f1-b9a8-20810be9eed9",
+          "reference_dttm": "2025-01-31T00:00:00+00:00",
+          "status": "PASSED",
+          "check_count": 15,
+          "critical_failed": 0,
+          "warning_failed": 0,
+          "results": [
+            {
+              "check_name": "schema_contract",
+              "category": "schema",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 0.0,
+              "expectation": "= 0",
+              "detail": "Обязательные столбцы, типы PostgreSQL и допустимость NULL"
+            },
+            {
+              "check_name": "required_values",
+              "category": "completeness",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 0.0,
+              "expectation": "= 0",
+              "detail": "Обязательные поля по профилю KPI, справочнику и событиям"
+            },
+            {
+              "check_name": "business_keys",
+              "category": "uniqueness",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 0.0,
+              "expectation": "= 0",
+              "detail": "Уникальность ключей KPI, событий, инфраструктуры и карантина"
+            },
+            {
+              "check_name": "reference_consistency",
+              "category": "referential_integrity",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 0.0,
+              "expectation": "= 0",
+              "detail": "Нет записей без связи; регион и технология совпадают со справочником"
+            },
+            {
+              "check_name": "kpi_and_enums_ranges",
+              "category": "ranges",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 0.0,
+              "expectation": "= 0",
+              "detail": "Числовые диапазоны KPI и допустимые значения перечислений"
+            },
+            {
+              "check_name": "kpi_freshness",
+              "category": "freshness",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 0.0,
+              "expectation": "= 0",
+              "detail": "Максимальное время KPI попадает в опорное окно"
+            },
+            {
+              "check_name": "events_freshness",
+              "category": "freshness",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 0.0,
+              "expectation": "= 0",
+              "detail": "Максимальное время событий попадает в опорное окно"
+            },
+            {
+              "check_name": "bronze_disposition",
+              "category": "reconciliation",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 0.0,
+              "expectation": "= 0",
+              "detail": "Для каждой строки Bronze есть ровно один результат обработки"
+            },
+            {
+              "check_name": "file_ledger",
+              "category": "reconciliation",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 0.0,
+              "expectation": "= 0",
+              "detail": "Счётчики реестра совпадают с числом строк Bronze"
+            },
+            {
+              "check_name": "quarantine_reason",
+              "category": "quarantine",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 0.0,
+              "expectation": "= 0",
+              "detail": "Для строки карантина сохранены исходные данные и причина"
+            },
+            {
+              "check_name": "provided_mapping",
+              "category": "provenance",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 0.0,
+              "expectation": "= 0",
+              "detail": "Исходное поле download_speed соответствует общему полю throughput"
+            },
+            {
+              "check_name": "min_kpi_rows",
+              "category": "volume",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 15488.0,
+              "expectation": ">= 10000",
+              "detail": "Минимальное число корректных строк KPI"
+            },
+            {
+              "check_name": "min_event_rows",
+              "category": "volume",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 1204.0,
+              "expectation": ">= 1000",
+              "detail": "Минимальное число корректных событий"
+            },
+            {
+              "check_name": "min_infrastructure_rows",
+              "category": "volume",
+              "severity": "ERROR",
+              "passed": true,
+              "observed": 501.0,
+              "expectation": ">= 500",
+              "detail": "Минимальное число корректных записей инфраструктуры"
+            },
+            {
+              "check_name": "quarantine_share",
+              "category": "monitoring",
+              "severity": "WARN",
+              "passed": true,
+              "observed": 0.12199372603694666,
+              "expectation": "<= 2",
+              "detail": "Доля строк Bronze, направленных в карантин (%)"
+            }
+          ]
+        },
+        "gold": {
+          "build_id": "5129d33e-bf82-4880-bcfe-5e7592148993",
+          "pipeline_run_id": "airflow_22a7fbadfc516ba29edf98f0319d9c6f59d7ce05ef9c8573258f33bf4d2bc321",
+          "silver_run_id": "be62607a-86d0-44f1-b9a8-20810be9eed9",
+          "marts": {
+            "cell_kpi_hourly": {
+              "rows": 15488,
+              "facts": 15488,
+              "sha256_including_updated_at": "1102b799cb55f90e2146934503d8071b0031960307ad5f6712159ab3964199de"
+            },
+            "regional_kpi_daily": {
+              "rows": 167,
+              "facts": 15488,
+              "sha256_including_updated_at": "2995db976d1b60a6acd5664eb6a511530fc0200b4551d167081d17337da083d6"
+            },
+            "incidents_daily": {
+              "rows": 990,
+              "facts": 1204,
+              "sha256_including_updated_at": "da34e695dc164e27265f5225c426abd319c8964978def1a0c3ce545921eea156"
+            }
+          },
+          "writes": {
+            "cell_kpi_hourly": {
+              "inserted_or_changed": 0,
+              "removed_stale": 0
+            },
+            "regional_kpi_daily": {
+              "inserted_or_changed": 0,
+              "removed_stale": 0
+            },
+            "incidents_daily": {
+              "inserted_or_changed": 0,
+              "removed_stale": 0
+            }
+          }
+        },
+        "smoke": {
+          "counts": {
+            "network_infrastructure": {
+              "bronze": 504,
+              "silver": 501,
+              "quarantine": 3,
+              "reconciled": true
+            },
+            "network_kpi": {
+              "bronze": 15500,
+              "silver": 15488,
+              "quarantine": 12,
+              "reconciled": true
+            },
+            "network_events": {
+              "bronze": 1210,
+              "silver": 1204,
+              "quarantine": 6,
+              "reconciled": true
+            }
+          },
+          "violations": {
+            "kpi_duplicate_keys": 0,
+            "events_duplicate_keys": 0,
+            "infrastructure_duplicate_keys": 0,
+            "kpi_orphans": 0,
+            "events_orphans": 0,
+            "kpi_bad_ranges": 0,
+            "kpi_bad_metadata": 0,
+            "events_bad_metadata": 0,
+            "silver_without_bronze": 0,
+            "silver_quarantine_overlap": 0
+          },
+          "fingerprints": {
+            "silver.network_infrastructure": "38ccecc675c1e86eaedb391040dbe870d2fbe679f7fc53566738492df4d389f8",
+            "silver.network_kpi": "6ba08f03e7b13fce859c6f0066ddd775969dacdf843fd8bc785d907ee699a79f",
+            "silver.network_events": "845d2fd23b2d171da574bec42a1cddc2a4fb8040dca00e8a04c19a7f4d7f382a",
+            "quarantine.records": "a4e828742f718e59264c71238f7ef8974803abc01ab1ce628ccfb6665c158769"
+          },
+          "late": {
+            "network_kpi": 2,
+            "network_events": 2
+          },
+          "kpi_by_source_kind": {
+            "provided": 3605,
+            "synthetic_extension": 11880,
+            "synthetic_increment": 3
+          },
+          "provided_profile_count": 3605,
+          "provided_unavailable_metrics_are_null": 3605,
+          "quarantine_reasons": [
+            {
+              "dataset": "network_events",
+              "reason": "DUPLICATE_KEY",
+              "rows": 1
+            },
+            {
+              "dataset": "network_events",
+              "reason": "INVALID_EVENT_TIMESTAMP",
+              "rows": 3
+            },
+            {
+              "dataset": "network_events",
+              "reason": "INVALID_RESOLUTION_STATUS",
+              "rows": 2
+            },
+            {
+              "dataset": "network_events",
+              "reason": "INVALID_SEVERITY",
+              "rows": 3
+            },
+            {
+              "dataset": "network_events",
+              "reason": "MISSING_CELL_ID",
+              "rows": 2
+            },
+            {
+              "dataset": "network_events",
+              "reason": "MISSING_EVENT_ID",
+              "rows": 2
+            },
+            {
+              "dataset": "network_events",
+              "reason": "MISSING_EVENT_TYPE",
+              "rows": 2
+            },
+            {
+              "dataset": "network_events",
+              "reason": "PARSE_OR_SCHEMA_ERROR",
+              "rows": 2
+            },
+            {
+              "dataset": "network_events",
+              "reason": "UNKNOWN_CELL_ID",
+              "rows": 1
+            },
+            {
+              "dataset": "network_infrastructure",
+              "reason": "DUPLICATE_KEY",
+              "rows": 1
+            },
+            {
+              "dataset": "network_infrastructure",
+              "reason": "INVALID_TECHNOLOGY",
+              "rows": 1
+            },
+            {
+              "dataset": "network_infrastructure",
+              "reason": "MISSING_CITY",
+              "rows": 1
+            },
+            {
+              "dataset": "network_kpi",
+              "reason": "DUPLICATE_KEY",
+              "rows": 1
+            },
+            {
+              "dataset": "network_kpi",
+              "reason": "INVALID_THROUGHPUT",
+              "rows": 1
+            },
+            {
+              "dataset": "network_kpi",
+              "reason": "INVALID_TIMESTAMP",
+              "rows": 2
+            },
+            {
+              "dataset": "network_kpi",
+              "reason": "MISSING_CELL_ID",
+              "rows": 1
+            },
+            {
+              "dataset": "network_kpi",
+              "reason": "MISSING_LATENCY",
+              "rows": 1
+            },
+            {
+              "dataset": "network_kpi",
+              "reason": "MISSING_PACKET_LOSS",
+              "rows": 1
+            },
+            {
+              "dataset": "network_kpi",
+              "reason": "MISSING_PRB_UTILIZATION",
+              "rows": 1
+            },
+            {
+              "dataset": "network_kpi",
+              "reason": "MISSING_THROUGHPUT",
+              "rows": 1
+            },
+            {
+              "dataset": "network_kpi",
+              "reason": "MISSING_TRAFFIC_VOLUME",
+              "rows": 2
+            },
+            {
+              "dataset": "network_kpi",
+              "reason": "PARSE_OR_SCHEMA_ERROR",
+              "rows": 1
+            },
+            {
+              "dataset": "network_kpi",
+              "reason": "RANGE_LATENCY",
+              "rows": 1
+            },
+            {
+              "dataset": "network_kpi",
+              "reason": "RANGE_PACKET_LOSS",
+              "rows": 1
+            },
+            {
+              "dataset": "network_kpi",
+              "reason": "RANGE_PRB_UTILIZATION",
+              "rows": 1
+            },
+            {
+              "dataset": "network_kpi",
+              "reason": "REGION_MISMATCH",
+              "rows": 1
+            },
+            {
+              "dataset": "network_kpi",
+              "reason": "TECHNOLOGY_MISMATCH",
+              "rows": 1
+            },
+            {
+              "dataset": "network_kpi",
+              "reason": "UNKNOWN_CELL_ID",
+              "rows": 2
+            }
+          ],
+          "file_count": 7,
+          "analytical_sample": [
+            {
+              "region": "Central",
+              "technology": "4G",
+              "measurements": 1587,
+              "avg_throughput": 78.15,
+              "avg_latency": 87.13
+            },
+            {
+              "region": "Central",
+              "technology": "5G",
+              "measurements": 1513,
+              "avg_throughput": 146.6,
+              "avg_latency": 96.17
+            },
+            {
+              "region": "Northwest",
+              "technology": "4G",
+              "measurements": 2305,
+              "avg_throughput": 70.05,
+              "avg_latency": 93.59
+            },
+            {
+              "region": "Northwest",
+              "technology": "5G",
+              "measurements": 792,
+              "avg_throughput": 229.01,
+              "avg_latency": 86.48
+            },
+            {
+              "region": "Siberia",
+              "technology": "4G",
+              "measurements": 2305,
+              "avg_throughput": 71.11,
+              "avg_latency": 92.52
+            },
+            {
+              "region": "Siberia",
+              "technology": "5G",
+              "measurements": 792,
+              "avg_throughput": 229.08,
+              "avg_latency": 88.33
+            },
+            {
+              "region": "South",
+              "technology": "4G",
+              "measurements": 2305,
+              "avg_throughput": 70.03,
+              "avg_latency": 92.7
+            },
+            {
+              "region": "South",
+              "technology": "5G",
+              "measurements": 792,
+              "avg_throughput": 224.57,
+              "avg_latency": 86.24
+            },
+            {
+              "region": "Ural",
+              "technology": "4G",
+              "measurements": 1584,
+              "avg_throughput": 80.46,
+              "avg_latency": 87.23
+            },
+            {
+              "region": "Ural",
+              "technology": "5G",
+              "measurements": 1513,
+              "avg_throughput": 145.42,
+              "avg_latency": 95.89
+            }
+          ]
+        },
+        "dashboard": {
+          "dashboard": "/workspace/scratch/c0894cb8fede/telecom-data-pipeline-full/reports/team/airflow/dashboard.html",
+          "counts": {
+            "kpi": 15488,
+            "events": 1204,
+            "infrastructure": 501,
+            "quarantine": 21,
+            "files": 7,
+            "cell_mart": 15488,
+            "region_mart": 167,
+            "incident_mart": 990
+          }
+        }
+      }
+    },
+    "failed_freshness": {
+      "dag_run_id": "manual__2025-02-04T12:00:00+00:00",
+      "state": "failed",
+      "tasks": {
+        "init_warehouse": "success",
+        "wait_kpi": "success",
+        "wait_events": "success",
+        "wait_infrastructure": "success",
+        "load_kpi": "success",
+        "load_events": "success",
+        "load_infrastructure": "success",
+        "build_silver": "success",
+        "audit_quality": "success",
+        "sql_check_integrity": "success",
+        "sql_value_check_critical": "failed",
+        "build_gold": "upstream_failed",
+        "publish_dashboard": "upstream_failed"
+      },
+      "pipeline_run_id": "airflow_43b7d698e7a08f8961c1a29bcd63fb2fb2ed5be21dbbad23f44379d0aca23c1a",
+      "audit": {
+        "status": "FAILED",
+        "check_count": 15,
+        "critical_failed": 2,
+        "warning_failed": 0
+      },
+      "callbacks": [
+        {
+          "task_id": "sql_value_check_critical",
+          "event": "FAILURE",
+          "error_type": "AirflowException"
+        }
+      ]
+    }
+  },
+  "assertions": {
+    "dag_loaded_and_has_13_tasks": true,
+    "all_success_tasks_completed": true,
+    "real_sql_operators_passed": true,
+    "three_sensor_tasks_passed": true,
+    "quarantine_expected": true,
+    "idempotent_bronze": true,
+    "idempotent_silver_and_quarantine": true,
+    "idempotent_gold": true,
+    "freshness_fail_blocks_gold": true,
+    "failed_dag_does_not_change_gold": true,
+    "failure_callback_audited": true,
+    "five_analytics_queries_executed": true
+  },
+  "passed": true
+}

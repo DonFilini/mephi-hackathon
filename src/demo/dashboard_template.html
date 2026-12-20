@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Конвейер обработки телеком-данных — аналитика</title>
+<style>
+:root{--navy:#102e4a;--teal:#11776d;--muted:#4e6476;--border:#d7e1e8;--paper:#f3f7fa;--amber:#9c510b}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--paper);color:var(--navy)}
+header{background:#102e4a;color:white;padding:28px max(20px,calc((100vw - 1160px)/2))}
+header p{margin:4px 0 0;color:#cce2ef}
+header h1{font-size:29px;margin:0}.tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#a0ddce}
+main{max-width:1200px;margin:auto;padding:22px}.notice{background:#fff3de;border-left:4px solid #bc752a;padding:12px 16px;border-radius:4px;margin-bottom:18px;color:#664018}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.metric,.panel{background:white;border:1px solid var(--border);border-radius:10px;padding:17px;min-width:0}
+.metric strong{font-size:28px;line-height:1.25;display:block;color:var(--navy);font-variant-numeric:tabular-nums}
+.metric small{color:var(--muted)}
+.panel{margin:18px 0}.panel h2{margin:0 0 8px;font-size:20px}
+.panel h3{font-size:16px;margin:14px 0 6px}.sub{color:var(--muted);font-size:13px}
+.controls{display:flex;flex-wrap:wrap;gap:15px;margin:12px 0;align-items:flex-end}
+label{display:flex;flex-direction:column;gap:3px;font-weight:600;min-width:0}
+select,input,button{font:inherit;padding:8px;border:1px solid #9db1c1;border-radius:6px;background:white;color:var(--navy);max-width:100%}
+select{appearance:none;height:42px;min-height:42px;line-height:1.35;padding:8px 32px 8px 10px;
+  background-color:white;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%234e6476' stroke-width='1.7'/%3E%3C/svg%3E");
+  background-position:right 8px center;background-repeat:no-repeat;min-width:115px}
+button{cursor:pointer;background:var(--teal);color:white;font-weight:650;border:0;min-height:42px}
+button:focus,select:focus,input:focus,summary:focus{outline:3px solid #81bfb6;outline-offset:2px}
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}.chart{min-width:0;border:1px solid var(--border);padding:12px;border-radius:8px}
+svg{width:100%;height:auto;display:block}svg text{fill:#4e6476;font-size:11px}
+table{border-collapse:collapse;width:100%;font-size:13px}th{text-align:left;background:#e8f1f6;color:var(--navy);white-space:nowrap}td,th{padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}td.num{text-align:right;font-variant-numeric:tabular-nums}
+.scroller{overflow-x:auto;max-width:100%;border:1px solid var(--border);border-radius:7px}.pass{color:#116b5f;font-weight:750}.fail{color:#ad3226;font-weight:750}.warn{color:var(--amber);font-weight:750}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f7fa;padding:10px;font-size:12px}
+footer{font-size:12px;color:var(--muted);padding:0 0 14px;overflow-wrap:anywhere}
+@media(max-width:700px){main{padding:12px}.chart-grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metric strong{font-size:23px}header h1{font-size:24px}.panel{padding:12px}}
+</style>
+</head>
+<body>
+<header><div class="tag">МИФИ · Инженер данных · Gold</div><h1>Конвейер обработки телеком-данных</h1><p>Состояние сети, инциденты и контроль качества</p></header>
+<main>
+<div class="notice"><b>Учебный датасет.</b> Оригинальные KPI сохранены; расширение, события, справочник и метаданные вышек синтетические. Структурно отсутствующие метрики не заменены нулями. Время UTC.</div>
+<div class="metrics" id="totals" aria-live="polite"></div>
+<section class="panel">
+<h2>Аналитика Gold</h2><div class="sub">Фильтры применяются к региональным KPI и событиям. Счётчики публикации выше остаются неизменными.</div>
+<div class="controls">
+<label>Регион<select id="region"></select></label><label>Технология<select id="tech"></select></label>
+<label>Начало UTC<input id="start" type="date"></label><label>Конец UTC<input id="end" type="date"></label>
+<button id="reset" type="button">Сбросить фильтры</button>
+</div>
+<div class="metrics" id="filtered" aria-live="polite"></div>
+<div class="chart-grid"><div class="chart"><h3>Средняя задержка по дням, мс*</h3><div id="latency_chart"></div></div>
+<div class="chart"><h3>Средняя скорость загрузки по дням, Мбит/с*</h3><div id="speed_chart"></div></div></div>
+<div class="sub">* Единицы исходного CSV приняты по названиям полей. Средние взвешены по количеству измерений. P95 приведён только для исходной группы витрины.</div>
+<h3>Последние группы: регион × технология × день</h3>
+<div class="scroller"><table><thead><tr><th>День</th><th>Регион</th><th>Технология</th><th>Измерения</th><th>Скорость</th><th>Задержка</th><th>P95</th><th>Наблюдения потерь пакетов</th></tr></thead><tbody id="daily_table"></tbody></table></div>
+<p class="sub" id="table_caption"></p>
+<h3>Инциденты по критичности и статусу</h3>
+<div class="scroller"><table><thead><tr><th>Критичность</th><th>Статус</th><th>Событий</th></tr></thead><tbody id="incident_table"></tbody></table></div>
+</section>
+<section class="panel" id="quality_section"><h2>Контроль качества и публикация</h2><p class="sub" id="dq_summary"></p>
+<div class="scroller"><table><thead><tr><th>Проверка</th><th>Категория</th><th>Результат</th><th>Наблюдение</th><th>Ожидание</th></tr></thead><tbody id="dq_table"></tbody></table></div>
+<h3>Карантин: сюда попадают и замещённые версии ключей</h3>
+<p class="sub">Открывайте «Исходная запись» для просмотра исходного содержимого и ошибки разбора. Причин у одной записи может быть несколько.</p>
+<div class="scroller"><table><thead><tr><th>Набор</th><th>Файл / строка</th><th>Причины</th><th>Исходная запись</th></tr></thead><tbody id="q_table"></tbody></table></div><p class="sub" id="q_caption"></p>
+</section>
+<footer id="footer"></footer>
+</main>
+<script type="application/json" id="data">__PIPELINE_JSON__</script>
+<script>
+'use strict';
+const D=JSON.parse(document.getElementById('data').textContent);
+const E=id=>document.getElementById(id);
+const nf=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2});
+const categoryName={schema:'Схема',completeness:'Полнота',uniqueness:'Уникальность',referential_integrity:'Ссылочная целостность',ranges:'Диапазоны',freshness:'Свежесть',reconciliation:'Сверка',quarantine:'Карантин',provenance:'Происхождение данных',volume:'Объём',monitoring:'Мониторинг'};
+const checkName={schema_contract:'Схема таблиц',required_values:'Обязательные значения',business_keys:'Уникальность ключей',reference_consistency:'Ссылочная целостность',kpi_and_enums_ranges:'Диапазоны KPI и перечислений',kpi_freshness:'Свежесть KPI',events_freshness:'Свежесть событий',bronze_disposition:'Распределение строк Bronze',file_ledger:'Реестр файлов',quarantine_reason:'Причины карантина',provided_mapping:'Сопоставление исходных полей',min_kpi_rows:'Минимум KPI',min_event_rows:'Минимум событий',min_infrastructure_rows:'Минимум объектов инфраструктуры',quarantine_share:'Доля строк в карантине'};
+const severityName={LOW:'Низкая',MEDIUM:'Средняя',HIGH:'Высокая',CRITICAL:'Критическая'};
+const resolutionName={OPEN:'Открыт',IN_PROGRESS:'В работе',RESOLVED:'Решён'};
+const fmt=x=>x===null||x===undefined||!Number.isFinite(Number(x))?'—':nf.format(x);
+function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);if(cls)n.className=cls;return n}
+function metric(container,value,label){const d=el('div',undefined,'metric');d.append(el('strong',value),el('small',label));container.append(d)}
+function fillRows(body,rows){body.replaceChildren();for(const row of rows){let tr=el('tr');for(const v of row){const cell=el('td',typeof v==='number'?fmt(v):v===null?'—':v,typeof v==='number'?'num':null);tr.append(cell)}body.append(tr)}}
+function options(sel,values,label){sel.replaceChildren(new Option(label,''),...values.map(v=>new Option(v,v)))}
+const ranges=[...new Set([...D.daily.map(r=>r.day_start),...D.incidents.map(r=>r.day_start)])].sort();
+options(E('region'),[...new Set(D.daily.map(r=>r.region).concat(D.incidents.map(r=>r.region)))].sort(),'Все регионы');
+options(E('tech'),[...new Set(D.daily.map(r=>r.technology).concat(D.incidents.map(r=>r.technology)))].sort(),'4G и 5G');
+for(const x of ['start','end']){E(x).min=ranges[0]||'';E(x).max=ranges.at(-1)||''}
+function reset(){E('region').value='';E('tech').value='';E('start').value=ranges[0]||'';E('end').value=ranges.at(-1)||'';update()}
+function sum(rows,key){return rows.reduce((a,r)=>a+Number(r[key]||0),0)}
+function weighted(rows,key){let n=sum(rows,'measurement_count');return n?rows.reduce((a,r)=>a+r[key]*r.measurement_count,0)/n:null}
+function filter(r){return(!E('region').value||r.region===E('region').value)&&(!E('tech').value||r.technology===E('tech').value)&&(!E('start').value||r.day_start>=E('start').value)&&(!E('end').value||r.day_start<=E('end').value)}
+function line(container,rows,key,color){
+ container.replaceChildren();
+ const dayMap=new Map();for(const r of rows){const q=dayMap.get(r.day_start)||[];q.push(r);dayMap.set(r.day_start,q)}
+ const vals=[...dayMap.keys()].sort().map(day=>({day,v:weighted(dayMap.get(day),key)})).filter(x=>Number.isFinite(x.v));
+ if(!vals.length){container.append(el('p','Нет данных по фильтру.','sub'));return}
+ const S='http://www.w3.org/2000/svg';const svg=document.createElementNS(S,'svg');svg.setAttribute('viewBox','0 0 520 240');svg.setAttribute('role','img');svg.setAttribute('aria-label','Динамика среднего значения по дням');
+ function shape(name,attrs,text){const x=document.createElementNS(S,name);for(const[k,v] of Object.entries(attrs))x.setAttribute(k,v);if(text!==undefined)x.textContent=text;svg.append(x)}
+ const max=Math.max(...vals.map(x=>x.v)),top=Math.max(1,max*1.12);
+ const firstMs=Date.parse(vals[0].day),lastMs=Date.parse(vals.at(-1).day),span=lastMs-firstMs;
+ const x=i=>60+(span===0?220:435*(Date.parse(vals[i].day)-firstMs)/span),y=v=>204-182*v/top;
+ const tickIndices=new Set([0,vals.length-1]);let prev=0;
+ for(let i=1;i<vals.length-1;i++){if(x(i)-x(prev)>=94 && x(vals.length-1)-x(i)>=80){tickIndices.add(i);prev=i}}
+ for(let i=0;i<=4;i++){const v=top*i/4;shape('line',{x1:60,y1:y(v),x2:505,y2:y(v),stroke:'#dce6ed'});shape('text',{x:52,y:y(v)+4,'text-anchor':'end'},fmt(v))}
+ shape('polyline',{points:vals.map((p,i)=>x(i)+','+y(p.v)).join(' '),fill:'none',stroke:color,'stroke-width':3,'stroke-linejoin':'round'});
+ for(let i=0;i<vals.length;i++){const p=vals[i];if(tickIndices.has(i)){shape('text',{x:x(i),y:226,'text-anchor':'middle'},p.day.slice(5))}const c=document.createElementNS(S,'circle');c.setAttribute('cx',x(i));c.setAttribute('cy',y(p.v));c.setAttribute('r','3.5');c.setAttribute('fill',color);const title=document.createElementNS(S,'title');title.textContent=p.day+': '+fmt(p.v);c.append(title);svg.append(c)}
+ container.append(svg)
+}
+function update(){
+ const rows=D.daily.filter(filter),ev=D.incidents.filter(filter),n=sum(rows,'measurement_count'),c=E('filtered');c.replaceChildren();
+ metric(c,fmt(n),'KPI после фильтра');metric(c,fmt(weighted(rows,'avg_throughput')),'Средняя скорость*');metric(c,fmt(weighted(rows,'avg_latency')),'Средняя задержка*');
+ metric(c,fmt(sum(ev,'event_count')),'События');metric(c,fmt(sum(ev.filter(r=>['HIGH','CRITICAL'].includes(r.severity)&&r.resolution_status!=='RESOLVED'),'event_count')),'Не устранённые события высокой и критической важности');
+ metric(c,n?fmt(100*sum(rows,'packet_loss_observed')/n)+'%':'—','Покрытие packet_loss');
+ line(E('latency_chart'),rows,'avg_latency','#11776d');line(E('speed_chart'),rows,'avg_throughput','#23689c');
+ let sorted=[...rows].sort((a,b)=>b.day_start.localeCompare(a.day_start)||a.region.localeCompare(b.region)||a.technology.localeCompare(b.technology));
+ fillRows(E('daily_table'),sorted.slice(0,30).map(r=>[r.day_start,r.region,r.technology,r.measurement_count,r.avg_throughput,r.avg_latency,r.p95_latency,r.packet_loss_observed+' / '+r.measurement_count]));E('table_caption').textContent='Показано '+Math.min(sorted.length,30)+' из '+sorted.length+' групп. Все группы входят в вычисления.';
+ const agg=new Map();for(const r of ev){let k=r.severity+'|'+r.resolution_status;agg.set(k,(agg.get(k)||0)+r.event_count)}fillRows(E('incident_table'),[...agg].sort().map(([k,v])=>{const [severity,status]=k.split('|');return [severityName[severity]||severity,resolutionName[status]||status,v]}));
+}
+const counts=D.counts;for(const[v,l]of [[counts.kpi,'KPI в Silver'],[counts.events,'Событий в Silver'],[counts.infrastructure,'Ячейки в справочнике'],[counts.quarantine,'Строк в карантине'],[D.dq.filter(r=>r.passed).length+'/'+D.dq.length,'Проверки качества']])metric(E('totals'),typeof v==='number'?fmt(v):v,l);
+E('dq_summary').textContent='Статус: '+({PASSED:'Пройдено',FAILED:'Ошибка'}[D.header.status]||D.header.status)+' · критических нарушений: '+D.header.critical_failed+' · предупреждений: '+D.header.warning_failed+' · опорное время UTC: '+D.header.reference_dttm;
+for(const r of D.dq){const tr=el('tr');tr.append(el('td',checkName[r.check_name]||r.check_name),el('td',categoryName[r.category]||r.category),el('td',r.passed?'Пройдено':r.severity==='WARN'?'Предупреждение':'Ошибка',r.passed?'pass':r.severity==='WARN'?'warn':'fail'),el('td',fmt(r.observed),'num'),el('td',r.expectation));E('dq_table').append(tr)}
+for(const r of D.quarantine){const tr=el('tr');tr.append(el('td',r.dataset),el('td',r.source_file+' #'+r.row_number),el('td',r.reason_codes.join(', ')));const td=el('td'),det=el('details');det.append(el('summary','Исходная запись'),el('pre',JSON.stringify({parse_error:r.parse_error,raw_payload:r.raw_payload},null,2)));td.append(det);tr.append(td);E('q_table').append(tr)}
+E('q_caption').textContent='Показано '+D.quarantine.length+' из '+counts.quarantine+' записей карантина.';
+E('footer').textContent='Сформировано из PostgreSQL Gold. Витрины: '+fmt(counts.cell_mart)+' ячейка-час, '+fmt(counts.region_mart)+' регион-технология-день, '+fmt(counts.incident_mart)+' инцидентных групп. Запуск '+D.header.pipeline_run_id+'; Silver '+D.pub.silver_run_id+'.';
+for(const id of ['region','tech','start','end'])E(id).addEventListener('change',update);E('reset').addEventListener('click',reset);reset();
+</script>
+</body></html>

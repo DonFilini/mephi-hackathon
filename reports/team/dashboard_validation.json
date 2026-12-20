@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "default_kpi": 15488,
+  "central_kpi": 3100,
+  "central_5g_kpi": 1513,
+  "central_5g_2025_01_31": 34,
+  "dq_rows": 15,
+  "quarantine_rows": 21,
+  "filters_reset": true,
+  "mobile_no_horizontal_overflow": true,
+  "page_errors": []
+}

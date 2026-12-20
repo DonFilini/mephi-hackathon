@@ -1,0 +1,75 @@
+{
+  "file": "Telecom_Network_Data_Data_Engineer.csv",
+  "sha256": "fbcda0dafb37188791ed5c2aebea5dbbf1be3b33c4083b1a2969790140f13b01",
+  "source_url": "https://drive.google.com/file/d/1QKGV136Ukwb_ar7CZxSloWmPj_Tsc-6k/view?usp=drive_link",
+  "rows": 3605,
+  "columns": [
+    "timestamp",
+    "tower_id",
+    "users_connected",
+    "download_speed",
+    "upload_speed",
+    "latency",
+    "weather",
+    "congestion"
+  ],
+  "unique_tower_ids": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+  ],
+  "unique_timestamps": 721,
+  "timestamp_min_utc": "2025-01-01T00:00:00Z",
+  "timestamp_max_utc": "2025-01-31T00:00:00Z",
+  "missing_by_column": {
+    "timestamp": 0,
+    "tower_id": 0,
+    "users_connected": 0,
+    "download_speed": 0,
+    "upload_speed": 0,
+    "latency": 0,
+    "weather": 0,
+    "congestion": 0
+  },
+  "duplicate_business_keys": 0,
+  "metric_summary": {
+    "users_connected": {
+      "min": 50.0,
+      "mean": 531.091817,
+      "median": 538.0,
+      "max": 999.0
+    },
+    "download_speed": {
+      "min": 5.002918,
+      "mean": 52.087743,
+      "median": 52.514068,
+      "max": 99.985678
+    },
+    "upload_speed": {
+      "min": 1.054885,
+      "mean": 25.16723,
+      "median": 25.104473,
+      "max": 49.991019
+    },
+    "latency": {
+      "min": 10.033348,
+      "mean": 105.100378,
+      "median": 105.184167,
+      "max": 199.952797
+    },
+    "congestion": {
+      "min": 0.0,
+      "mean": 0.056311,
+      "median": 0.0,
+      "max": 1.0
+    }
+  },
+  "weather_counts": {
+    "Clear": 2542,
+    "Rain": 541,
+    "Snow": 340,
+    "Storm": 182
+  }
+}
